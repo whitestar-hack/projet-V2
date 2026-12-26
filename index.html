@@ -3,91 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>The White Star | Programmation et cybersécurité</title>
 <meta name="description" content="The White Star : programmation et cybersécurité.">
 <meta name="theme-color" content="#050608">
 <meta property="og:type" content="website">
-<meta property="og:title" content="The White Star">
-<meta property="og:description" content="Programmation et cybersécurité.">
-<meta property="og:url" content="https://wolfflow.dev/">
-<meta property="og:image" content="https://wolfflow.dev/assets/share.jpg">
+<meta property="og:title" content="The White Star | Programmation et cybersécurité">
+<meta property="og:description" content="The White Star : programmation et cybersécurité.">
+<meta property="og:url" content="https://the-white-star.wolfflow.dev/">
+<meta property="og:image" content="https://the-white-star.wolfflow.dev/assets/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://wolfflow.dev/">
-<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/app.js" defer></script>
+<link rel="canonical" href="https://the-white-star.wolfflow.dev/">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<script src="/assets/app.js" defer></script>
 </head>
-<body>
+<body class="accueil">
 <a class="skip" href="#contenu">Aller au contenu</a>
 <div class="sky" aria-hidden="true"><canvas id="star"></canvas></div>
 
 <header class="top">
-  <a class="brand" href="#accueil">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 7.6 4.4 11.3 12 12-7.600.7-11.300 4.400-12 12-.7-7.600-4.400-11.300-12-12C7.600 11.300 11.300 7.600 12 0Z"/></svg>
+  <a class="brand" href="/">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c.7 7.6 4.4 11.3 12 12-7.6.7-11.3 4.4-12 12-.7-7.6-4.4-11.3-12-12C7.6 11.3 11.3 7.6 12 0Z"/></svg>
     <span>The White Star</span>
   </a>
   <nav aria-label="Menu principal">
-    <a href="#competences">Compétences</a>
-    <a href="#objectifs">Objectifs</a>
-    <a href="#contact">Contact</a>
+    <a href="/competences/">Compétences</a>
+    <a href="/objectifs/">Objectifs</a>
+    <a href="/contact/">Contact</a>
   </nav>
 </header>
 
 <main id="contenu">
-  <section class="hero" id="accueil">
-    <h1><span>The</span> <span>White</span> <span>Star</span></h1>
-    <div class="hero-foot">
-      <p>Programmation et cybersécurité.</p>
-      <a class="btn" href="https://github.com/whitestar-hack">Voir mon GitHub</a>
-    </div>
-  </section>
-
-  <section class="skills" id="competences">
-    <h2>Compétences</h2>
-    <div class="maps">
-      <article>
-        <h3>Programmation</h3>
-        <div class="map">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 68 36 24 62 58 80 14"/></svg>
-          <ul>
-            <li class="a1">HTML et CSS</li>
-            <li class="a2">JavaScript</li>
-            <li class="a3 big">Python</li>
-            <li class="a4">Lua</li>
-          </ul>
-        </div>
-      </article>
-      <article>
-        <h3>Hacking éthique</h3>
-        <div class="map">
-          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M10 20 44 48 18 80Z"/></svg>
-          <ul>
-            <li class="b1">Recherche de vulnérabilités</li>
-            <li class="b2 big">Tests d'intrusion</li>
-            <li class="b3">Analyse de sécurité</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="goals" id="objectifs">
-    <h2>Objectifs</h2>
-    <ul>
-      <li>Devenir hacker éthique professionnel</li>
-      <li>Lancer mon entreprise de sécurité informatique</li>
-      <li>Créer une application qui résout un problème de société</li>
-    </ul>
-  </section>
-
-  <section class="contact" id="contact">
-    <h2>Contact</h2>
-    <p>Retrouve-moi sur GitHub.</p>
+<section class="hero" id="accueil">
+  <h1><span>The</span> <span>White</span> <span>Star</span></h1>
+  <div class="hero-foot">
+    <p>Programmation et cybersécurité.</p>
     <a class="btn" href="https://github.com/whitestar-hack">Voir mon GitHub</a>
-  </section>
+  </div>
+</section>
+<section class="sommaire" id="sommaire" aria-label="Pages du site">
+  <ul>
+    <li><a href="/competences/"><span>Compétences</span><small>Programmation et hacking éthique</small></a></li>
+    <li><a href="/objectifs/"><span>Objectifs</span><small>Ce que je veux faire ensuite</small></a></li>
+    <li><a href="/contact/"><span>Contact</span><small>M'écrire un message</small></a></li>
+  </ul>
+</section>
 </main>
 </body>
 </html>

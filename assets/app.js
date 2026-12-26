@@ -2,23 +2,19 @@
 document.documentElement.classList.add("js");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
-/* En-tête, menu actif et objectifs éclairés au défilement */
+/* En-tête et objectifs éclairés au défilement */
 const top_ = document.querySelector(".top");
 const goals = [...document.querySelectorAll(".goals li")];
-const links = [...document.querySelectorAll(".top nav a")];
-const parts = links.map((a) => document.querySelector(a.hash));
-const contact = document.getElementById("contact");
+const hero = document.querySelector(".hero");
 const title = document.querySelector("h1");
+const fin = document.getElementById("fin");
+const finTop = () => (fin ? fin.getBoundingClientRect().top : Infinity);
 
 function onScroll() {
   const h = innerHeight;
-  top_.classList.toggle("solid", scrollY > h * 0.75 && contact.getBoundingClientRect().top > 80);
-  for (const li of goals) li.classList.toggle("lit", li.getBoundingClientRect().top < h * 0.68);
-  parts.forEach((s, i) => {
-    const r = s.getBoundingClientRect();
-    if (r.top < h / 2 && r.bottom >= h / 2) links[i].setAttribute("aria-current", "true");
-    else links[i].removeAttribute("aria-current");
-  });
+  top_.classList.toggle("solid", scrollY > (hero ? h * 0.75 : 24) && finTop() > 80);
+  const bas = scrollY + h > document.documentElement.scrollHeight - 40;
+  for (const li of goals) li.classList.toggle("lit", bas || li.getBoundingClientRect().top < h * 0.68);
 }
 
 /* L'étoile : une sphère calculée pixel par pixel sur la carte graphique */
@@ -104,13 +100,15 @@ function startStar() {
   function draw(ms) {
     const small = w <= 760;
     const y = scrollY;
-    const rise = Math.min(1, Math.max(0, 1 - contact.getBoundingClientRect().top / h));
+    const rise = Math.min(1, Math.max(0, 1 - finTop() / h));
     let cx, cy, r, glow;
     if (rise > 0) {
       const e = 1 - Math.pow(1 - rise, 2);
       r = Math.max(w * 0.85, h * 0.75);
       cx = w / 2; cy = h + r - h * (small ? 0.3 : 0.32) * e + (1 - e) * h * 0.25;
       glow = Math.min(1, rise * 1.6);
+    } else if (!hero) {
+      cx = cy = 0; r = 1; glow = 0;
     } else {
       r = small ? Math.min(w * 0.42, (title.offsetTop - 74) / 2) : Math.min(w * 0.26, h * 0.37, (h - 150) / 2);
       cx = small ? w * 0.6 : w * 0.72;
@@ -144,3 +142,37 @@ addEventListener("scroll", onScroll, { passive: true });
 addEventListener("resize", onScroll);
 onScroll();
 startStar();
+
+
+/* Formulaire : envoi sans quitter la page ; sans JavaScript, l'envoi classique marche aussi */
+const form = document.getElementById("formulaire");
+if (form) {
+  const etat = document.getElementById("etat");
+  const bouton = form.querySelector("button");
+  const merci = "Ton message est envoyé. Je te réponds par mail.";
+  if (location.hash === "#merci") etat.textContent = merci;
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (form.elements._honey.value) return;
+    bouton.disabled = true;
+    etat.className = "etat";
+    etat.textContent = "Envoi en cours...";
+    try {
+      const data = Object.fromEntries(new FormData(form));
+      delete data._next;
+      const rep = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(data),
+      });
+      const json = await rep.json();
+      if (!rep.ok || String(json.success) !== "true") throw new Error(json.message || rep.status);
+      form.reset();
+      etat.textContent = merci;
+    } catch (e) {
+      etat.className = "etat rate";
+      etat.textContent = "L'envoi n'a pas marché. Ton texte est toujours là : réessaie dans un instant.";
+    }
+    bouton.disabled = false;
+  });
+}
