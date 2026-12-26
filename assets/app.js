@@ -153,14 +153,14 @@ if (form) {
   if (location.hash === "#merci") etat.textContent = merci;
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    if (form.elements._honey.value) return;
+    if (form.elements.botcheck.checked) return;
     bouton.disabled = true;
     etat.className = "etat";
     etat.textContent = "Envoi en cours...";
     try {
       const data = Object.fromEntries(new FormData(form));
-      delete data._next;
-      const rep = await fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+      delete data.redirect;
+      const rep = await fetch(form.action, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),

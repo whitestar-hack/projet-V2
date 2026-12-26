@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action https://formsubmit.co; connect-src 'self' https://formsubmit.co">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contact | The White Star</title>
 <meta name="description" content="Écrire à The White Star.">
@@ -40,24 +40,10 @@
 <section class="ecrire" id="contact">
   <div>
     <h1>Contact</h1>
-    <p>Écris-moi ici, je te réponds par mail.</p>
+    <p>Le formulaire arrive bientôt. En attendant, retrouve-moi sur GitHub.</p>
     <p><a class="lien" href="https://github.com/whitestar-hack">Voir mon GitHub</a></p>
   </div>
-  <form id="formulaire" action="https://formsubmit.co/en-attente" method="post">
-    <input type="hidden" name="_subject" value="Nouveau message depuis The White Star">
-    <input type="hidden" name="_template" value="box">
-    <input type="hidden" name="_next" value="https://the-white-star.wolfflow.dev/contact/#merci">
-    <p class="piege" aria-hidden="true"><label>Ne pas remplir <input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></p>
-    <label for="nom">Nom</label>
-    <input id="nom" name="nom" type="text" autocomplete="name" maxlength="80" required>
-    <label for="email">Adresse mail</label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="120" required>
-    <label for="message">Message</label>
-    <textarea id="message" name="message" rows="6" maxlength="3000" required></textarea>
-    <button class="btn" type="submit">Envoyer le message</button>
-    <p class="etat" id="etat" role="status"></p>
-    <p class="note">Ton message passe par le service FormSubmit, puis arrive dans ma boîte mail. Il me sert seulement à te répondre.</p>
-  </form>
+  
 </section>
 <div class="fin vide" id="fin"></div>
 </main>
