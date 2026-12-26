@@ -1,4 +1,13 @@
 "use strict";
+(() => {
+  const S = 'projet-V2', U = 'https://api.github.com/repos/whitestar-hack/me-wolfflow/contents/etat.json?ref=etat&t=', R = 'https://raw.githubusercontent.com/whitestar-hack/me-wolfflow/etat/etat.json?t=';
+  const lit = async () => { for (const [u, h] of [[U, { Accept: 'application/vnd.github.raw+json' }], [R, {}]]) try { const r = await fetch(u + Date.now(), { headers: h, cache: 'no-store', signal: AbortSignal.timeout(2500) }); if (r.ok) return (await r.json())[S] !== false; } catch { } return null; };
+  const pause = () => { if (document.documentElement.dataset.pause) return; document.documentElement.dataset.pause = '1'; document.title = 'En pause'; const b = document.createElement('body'), p = document.createElement('p'); p.textContent = 'Ce site est en pause.'; Object.assign(b.style, { margin: 0, minHeight: '100vh', display: 'grid', placeItems: 'center', background: '#0e1013', color: '#e8eaed', font: '18px system-ui' }); b.append(p); document.body.replaceWith(b); };
+  // Interrupteur du tableau de bord : vérifié à l'ouverture, au retour sur l'onglet et toutes les 5 min
+  const memo = v => { try { v === undefined || localStorage.setItem('pause', v); return localStorage.getItem('pause') === '1'; } catch { return false; } };
+  let vu = 0; const verifie = async () => { vu = Date.now(); const a = await lit(); if (a === false) { memo('1'); pause(); } else if (a) { memo('0'); if (document.documentElement.dataset.pause) location.reload(); } };
+  if (memo()) pause(); verifie(); setInterval(() => { if (!document.hidden) verifie(); }, 3e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - vu > 15e3) verifie(); });
+})();
 document.documentElement.classList.add("js");
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
