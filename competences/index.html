@@ -37,33 +37,60 @@
 </header>
 
 <main id="contenu">
-<section class="skills" id="competences">
+<section class="systeme" id="competences">
   <h1>Compétences</h1>
-  <div class="maps">
-    <article>
-      <h2>Programmation</h2>
-      <div class="map">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 68 36 24 62 58 80 14"/></svg>
-        <ul>
-          <li class="a1">HTML et CSS</li>
-          <li class="a2">JavaScript</li>
-          <li class="a3 big">Python</li>
-          <li class="a4">Lua</li>
-        </ul>
-      </div>
-    </article>
-    <article>
-      <h2>Hacking éthique</h2>
-      <div class="map">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M10 20 44 48 18 80Z"/></svg>
-        <ul>
-          <li class="b1">Recherche de vulnérabilités</li>
-          <li class="b2 big">Tests d'intrusion</li>
-          <li class="b3">Analyse de sécurité</li>
-        </ul>
-      </div>
-    </article>
-  </div>
+  <svg class="anneaux" aria-hidden="true"><ellipse/><ellipse/></svg>
+  <div class="groupe"><h2>Programmation</h2>
+    <ul><li>HTML et CSS</li><li>JavaScript</li><li>Python</li><li>Lua</li></ul></div>
+  <div class="groupe"><h2>Hacking éthique</h2>
+    <ul><li>Recherche de vulnérabilités</li><li>Tests d'intrusion</li><li>Analyse de sécurité</li></ul></div>
+  <button class="pause" type="button" hidden>Arrêter les orbites</button>
+</section>
+<section class="langages" id="langages">
+  <h2>La même étoile, écrite dans chaque langage</h2>
+  <article><div><h3>HTML et CSS</h3><p>La structure et le style des pages.</p></div><pre tabindex="0"><code>&lt;div class="etoile"&gt;&lt;/div&gt;
+
+.etoile {
+  width: 200px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+}</code></pre></article>
+  <article><div><h3>JavaScript</h3><p>Ce qui bouge et réagit dans le navigateur.</p></div><pre tabindex="0"><code>const c = document.querySelector("canvas");
+const ciel = c.getContext("2d");
+
+ciel.fillStyle = "white";
+ciel.arc(100, 100, 100, 0, Math.PI * 2);
+ciel.fill();</code></pre></article>
+  <article><div><h3>Python</h3><p>Les scripts, les outils et la sécurité.</p></div><pre tabindex="0"><code>import turtle
+
+turtle.bgcolor("black")
+turtle.dot(200, "white")
+turtle.done()</code></pre></article>
+  <article><div><h3>Lua</h3><p>Un langage léger, très présent dans les jeux.</p></div><pre tabindex="0"><code>function love.draw()
+  love.graphics.setColor(1, 1, 1)
+  love.graphics.circle("fill", 200, 200, 100)
+end</code></pre></article>
+</section>
+<section class="hack" id="hack">
+  <h2>Hacking éthique</h2>
+  <ul>
+    <li><h3>Recherche de vulnérabilités</h3><p>Repérer les points faibles d'un site ou d'un programme avant qu'ils ne servent à une attaque.</p></li>
+    <li><h3>Tests d'intrusion</h3><p>Se mettre à la place d'un attaquant, avec l'accord du propriétaire, pour voir jusqu'où il irait.</p></li>
+    <li><h3>Analyse de sécurité</h3><p>Relire une configuration ou un code, puis dire ce qu'il faut corriger en premier.</p></li>
+  </ul>
+</section>
+<section class="faille" id="faille">
+  <h2>Trouve la faille</h2>
+  <p>Une de ces quatre lignes laisse entrer un attaquant. Clique dessus.</p>
+  <ol>
+    <li><button type="button"><code>nom = input("Nom : ")</code></button></li>
+    <li><button type="button" data-ok><code>requete = "SELECT * FROM comptes WHERE nom = '" + nom + "'"</code></button></li>
+    <li><button type="button"><code>base.execute(requete)</code></button></li>
+    <li><button type="button"><code>print(base.fetchone())</code></button></li>
+  </ol>
+  <div class="verdict" role="status"></div>
+  <noscript><p>Réponse : la ligne 2. Le nom est collé dans la requête, c'est une injection SQL.</p></noscript>
 </section>
 <section class="fin" id="fin">
   <p>Page suivante</p>

@@ -4,10 +4,10 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
 /* En-tête et objectifs éclairés au défilement */
 const top_ = document.querySelector(".top");
-const goals = [...document.querySelectorAll(".goals li")];
 const hero = document.querySelector(".hero");
 const title = document.querySelector("h1");
-const univers = document.getElementById("univers");
+const univers = document.querySelector(".univers, #but3");
+const souris = { on: false, x: 0, y: 0, tx: 0, ty: 0 };
 const fin = document.getElementById("fin");
 const finTop = () => (fin ? fin.getBoundingClientRect().top : Infinity);
 
@@ -16,8 +16,6 @@ function onScroll() {
   const cl = univers && univers.getBoundingClientRect();
   top_.classList.toggle("clair", !!cl && cl.top < h * 0.1 && cl.bottom > h * 0.6);
   top_.classList.toggle("solid", scrollY > (hero ? h * 0.75 : 24) && finTop() > 80);
-  const bas = scrollY + h > document.documentElement.scrollHeight - 40;
-  for (const li of goals) li.classList.toggle("lit", bas || li.getBoundingClientRect().top < h * 0.68);
 }
 
 /* L'étoile : une sphère calculée pixel par pixel sur la carte graphique */
@@ -49,11 +47,12 @@ void main(){
     float cor=exp(-e*7.5)*.62+exp(-e*2.3)*.26*(.35+1.3*ray);
     cor+=ecl*(exp(-e*30.)*.75+exp(-e*9.)*.9*pow(max(dot(dir,vec2(.64,-.77)),0.),7.));
     vec3 halo=mix(vec3(.62,.75,1.),vec3(.70,.78,.92)*.72,near)*cor*glow;
-    halo=mix(halo,vec3(dot(halo,vec3(.33)))*.45,flt);
+    halo=mix(halo,vec3(dot(halo,vec3(.33)))*.28,flt);
     float lune=1.-smoothstep(1.-aa,1.+aa,length(q-vec2(.8,-.6)*(1.-ecl)*2.05));
     if(ecl<.001) lune=0.;
     vec3 body=vec3(0.);
-    if(d<1.){
+    if(d<1.&&flt>.999) body=vec3(1.);
+    else if(d<1.){
       float z=sqrt(1.-d*d); vec3 n=vec3(q,z);
       float a=t*.035; n.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.xz;
       vec3 w=n*2.4+23.; float f1=fbm(w+vec3(0.,t*.02,0.));
@@ -98,17 +97,17 @@ function startStar() {
   canvas.parentElement.classList.add("on");
   document.documentElement.classList.add("gl");
 
-  let w = 0, h = 0, px = 1;
+  let w = 0, h = 0, px = 1, finesse = 1;
   function size() {
     w = canvas.clientWidth; h = canvas.clientHeight;
-    px = Math.min(devicePixelRatio || 1, 1.5);
+    px = Math.min(devicePixelRatio || 1, 1.5) * finesse;
     canvas.width = Math.round(w * px); canvas.height = Math.round(h * px);
     gl.viewport(0, 0, canvas.width, canvas.height);
   }
 
   /* Une étape par section : [x, y, rayon, éclat, éclipse, blancheur] */
   const box = (e) => e.getBoundingClientRect();
-  const coin = (b, ecl) => [w * 0.83, b.top + 78 + w * 0.13, w * 0.13, 1, ecl, 0];
+  const coin = (b, ecl, y) => [w * 0.83, b.top + h * y + w * 0.12, w * 0.12, 1, ecl, 0];
   const ETAPES = {
     accueil: (b, s) => { const t = box(title); return [w / 2, t.top + t.height / 2, s ? w * 0.47 : Math.min(w * 0.3, h * 0.39), 1, 0, 0.75]; },
     propos: (b, s) => [w / 2, b.top + b.height / 2, s ? w * 0.6 : Math.min(w * 0.36, Math.max(h * 0.44, 300)), 1, 1, 0],
@@ -116,9 +115,17 @@ function startStar() {
     univers: () => [w / 2, h / 2, Math.hypot(w, h) * 0.62, 1, 0, 1],
     methode: () => { const d = box(document.querySelector(".methode li:last-child .phase")); return [d.left + d.width / 2, d.top + d.height / 2, d.width / 2, 1, 0, 0]; },
     sommaire: (b, s) => { const v = ETAPES.methode(b, s); v[3] = 0; return v; },
-    competences: (b, s) => (s ? [w * (w < 360 ? 0.94 : 0.9), b.top + 132, w * (w < 360 ? 0.045 : 0.08), 1, 0, 0] : [w * 0.8, b.top, w * 0.17, 1, 0, 0.75]),
-    objectifs: (b, s) => (s ? coin(b, 1) : [w * 0.8, b.top + h * 0.54, Math.min(w * 0.19, h * 0.4), 1, 1, 0]),
-    contact: (b, s) => (s ? coin(b, 1) : [w * 0.27, b.top + h * 0.7, Math.min(w * 0.15, h * 0.2), 1, 1, 0]),
+    competences: (b, s) => [...centre(b, s), s ? w * 0.13 : Math.min(h * 0.145, w * 0.12), 1, 0, 0.35],
+    langages: (b, s) => [w * (s ? 0.62 : 0.27), h * 0.5, s ? w * 0.4 : Math.min(h * 0.37, w * 0.25), 1, 0, 1],
+    hack: (b, s) => (s ? coin(b, 1, 0.16) : [w * 0.05, b.top + b.height * 0.5, Math.min(w * 0.36, h * 0.6), 1, 1, 0]),
+    faille: (b, s) => (souris.on ? [souris.x, souris.y, h * 0.13, 1, 0, 1] : [w * 0.86, b.top + h * 0.2, Math.min(w, h) * 0.12, 1, 0, 1]),
+    but1: (b, s) => [w * (s ? 0.78 : 0.82), b.top + b.height * (s ? 0.22 : 0.3), Math.min(w, h) * 0.085, 1, 0, 0.3],
+    but2: (b, s) => [w * (s ? 0.3 : 0.27), b.top + b.height * 0.5, s ? w * 0.44 : h * 0.4, 1, 0, 1],
+    but3: () => [w / 2, h / 2, Math.hypot(w, h) * 0.62, 1, 0, 1],
+    contact: (b, s) => [w / 2, b.top + b.height / 2 + 10, s ? w * 0.6 : Math.min(w * 0.36, Math.max(h * 0.41, 290)), 1, 1, 0],
+    ecrire: (b, s) => (s ? coin(b, 1, 0.1) : [w * 0.25, b.top + h * 0.66, Math.min(w * 0.15, h * 0.21), 1, 1, 0]),
+    sujets: () => [w / 2, h / 2, Math.hypot(w, h) * 0.62, 1, 0, 1],
+    questions: (b, s) => (s ? coin(b, 0.55, 0.16) : [w * 0.2, b.top + h * 0.66, Math.min(w * 0.13, h * 0.2), 1, 0.55, 0]),
     perdu: (b, s) => (s ? [w * 0.72, h * 0.24, w * 0.18, 1, 1, 0] : [w * 0.78, h * 0.5, Math.min(w * 0.19, h * 0.36), 1, 1, 0]),
   };
   const etapes = [...document.querySelectorAll("main > section")].filter((e) => ETAPES[e.id]);
@@ -132,23 +139,28 @@ function startStar() {
       const k = Math.min(1, Math.max(0, (h * 0.95 - b.top) / (h * 0.85)));
       const m = k * k * (3 - 2 * k);
       s = s.map((x, i) => x + (v[i] - x) * m);
+      if (v[3] > 0) s[5] = Math.max(s[5], Math.min(1, 6 * m * (1 - m)));
     }
     return s;
   }
 
   function draw(ms) {
     const small = w <= 760;
+    souris.x += (souris.tx - souris.x) * 0.16; souris.y += (souris.ty - souris.y) * 0.16;
     const y = scrollY;
     const rise = Math.min(1, Math.max(0, 1 - finTop() / h));
     let cx, cy, r, glow, ecl = 0, flt = 0;
+    const base = etat(small) || [w / 2, h, 1, 0, 0, 0];
     if (rise > 0) {
       const e = 1 - Math.pow(1 - rise, 2);
-      r = Math.max(w * 0.85, h * 0.75);
-      cx = w / 2; cy = h + r - h * (small ? 0.3 : 0.32) * e + (1 - e) * h * 0.25;
-      glow = Math.min(1, rise * 1.6);
+      const R = Math.max(w * 0.85, h * 0.75);
+      const bas = [w / 2, h + R - h * (small ? 0.3 : 0.32) * e + (1 - e) * h * 0.25, R, 1, 0, 0];
+      if (base[3] < 0.05) { bas[3] = Math.min(1, rise * 1.6); [cx, cy, r, glow, ecl, flt] = bas; }
+      else { const m = rise * rise * (3 - 2 * rise); [cx, cy, r, glow, ecl, flt] = base.map((x, k) => x + (bas[k] - x) * m); flt = Math.max(flt, Math.min(1, 6 * m * (1 - m))); }
     } else {
-      [cx, cy, r, glow, ecl, flt] = etat(small) || [0, 0, 1, 0, 0, 0];
+      [cx, cy, r, glow, ecl, flt] = base;
     }
+    if (fin) fin.classList.toggle("pose", rise > 0.8);
     gl.uniform2f(u.res, canvas.width, canvas.height);
     gl.uniform2f(u.c, cx, cy);
     gl.uniform1f(u.rad, r);
@@ -162,12 +174,20 @@ function startStar() {
   }
 
   /* 30 images par seconde au repos, tout de suite pendant le défilement */
-  let last = 0, moved = true;
+  let last = 0, moved = true, avant = 0, lent = 0;
   function loop(ms) {
+    /* Appareil lent : on baisse la finesse de l'image plutôt que la fluidité */
+    lent = ms - avant > 30 ? lent + 1 : Math.max(0, lent - 1); avant = ms;
+    if (lent > 45 && finesse > 0.6) { finesse *= 0.75; lent = 0; size(); moved = true; }
     if (moved || (!calm.matches && ms - last > 32)) { draw(ms); last = ms; moved = false; }
     requestAnimationFrame(loop);
   }
   addEventListener("scroll", () => { moved = true; }, { passive: true });
+  addEventListener("pointermove", (e) => {
+    if (e.pointerType !== "mouse" || calm.matches) return;
+    if (!souris.on) { souris.x = e.clientX; souris.y = e.clientY; souris.on = true; }
+    souris.tx = e.clientX; souris.ty = e.clientY;
+  }, { passive: true });
   addEventListener("resize", () => { size(); moved = true; });
   canvas.addEventListener("webglcontextlost", () => {
     canvas.parentElement.classList.remove("on");
@@ -182,6 +202,57 @@ addEventListener("resize", onScroll);
 onScroll();
 startStar();
 
+
+/* Compétences : sept astres sur deux orbites */
+const systeme = document.querySelector(".systeme");
+function centre(b, s) { return [b.left + b.width * (s ? 0.5 : 0.54), b.top + b.height * (s ? 0.5 : 0.52)]; }
+if (systeme) {
+  const groupes = [...systeme.querySelectorAll(".groupe")].map((g) => [...g.querySelectorAll("li")]);
+  const anneaux = systeme.querySelectorAll("ellipse");
+  const pause = systeme.querySelector(".pause");
+  let angle = 0.5, arret = calm.matches, prec = 0;
+  function placer() {
+    const W = systeme.clientWidth, H = systeme.clientHeight, s = W <= 760;
+    const [cx, cy] = centre({ left: 0, top: 0, width: W, height: H }, s);
+    const inc = s ? 0 : -0.16;
+    groupes.forEach((lis, k) => {
+      const rx = W * (s ? [0.25, 0.35] : [0.2, 0.36])[k], ry = H * (s ? [0.165, 0.29] : [0.225, 0.33])[k];
+      const el = anneaux[k];
+      el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("rx", rx); el.setAttribute("ry", ry);
+      el.setAttribute("transform", `rotate(${(inc * 180) / Math.PI} ${cx} ${cy})`);
+      lis.forEach((li, i) => {
+        /* Petit écran : les astres se balancent au lieu de tourner, pour que les noms ne se touchent pas */
+        const a = s
+          ? ([[-135, -45, 35, 145], [-90, 50, 130]][k][i] * Math.PI) / 180 + Math.sin(angle * 5 + k * 2) * 0.13
+          : (k ? -angle : angle) + (i * 2 * Math.PI) / lis.length;
+        const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
+        li.style.transform = `translate(${cx + x * Math.cos(inc) - y * Math.sin(inc)}px, ${cy + x * Math.sin(inc) + y * Math.cos(inc)}px)`;
+      });
+    });
+  }
+  function tourner(ms) {
+    if (!arret && scrollY < innerHeight) { angle += Math.min(50, ms - prec) * 0.00011; placer(); }
+    prec = ms; requestAnimationFrame(tourner);
+  }
+  pause.hidden = calm.matches;
+  pause.addEventListener("click", () => { arret = !arret; pause.textContent = arret ? "Relancer les orbites" : "Arrêter les orbites"; });
+  addEventListener("resize", placer);
+  placer(); requestAnimationFrame(tourner);
+}
+
+/* Trouve la faille */
+const verdict = document.querySelector(".verdict");
+if (verdict) {
+  const dire = (t, c) => { verdict.textContent = t; if (c) { const e = document.createElement("code"); e.textContent = c; verdict.append(e); } };
+  const lignes = [...document.querySelectorAll(".faille button")];
+  const indices = ["Demander un nom n'est pas dangereux. C'est ce qu'on en fait ensuite qui compte.", "", "Cette ligne exécute la requête, mais le piège est déjà dedans.", "Afficher le résultat ne crée pas la faille. Cherche plus haut."];
+  lignes.forEach((b, i) => b.addEventListener("click", () => {
+    if ("ok" in b.dataset) {
+      lignes.forEach((x) => x.classList.remove("non")); b.classList.add("oui");
+      dire("Trouvé : c'est une injection SQL. Le nom est collé dans la requête, donc un attaquant peut y écrire ses propres commandes. On corrige en séparant les deux :", 'base.execute("SELECT * FROM comptes WHERE nom = ?", (nom,))');
+    } else { b.classList.add("non"); dire(indices[i]); }
+  }));
+}
 
 /* Formulaire : envoi sans quitter la page ; sans JavaScript, l'envoi classique marche aussi */
 const form = document.getElementById("formulaire");

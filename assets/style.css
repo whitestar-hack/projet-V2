@@ -41,7 +41,7 @@ a { color: inherit; text-decoration: none; }
   position: fixed; inset: 0 0 auto; z-index: 5;
   display: flex; justify-content: space-between; align-items: center;
   padding: 14px var(--edge);
-  transition: background .4s;
+  transition: background .25s, color .25s;
 }
 .top:not(.solid) { mix-blend-mode: difference; }
 .top.solid { background: rgba(5, 6, 8, .86); }
@@ -79,45 +79,64 @@ a { color: inherit; text-decoration: none; }
 @keyframes rise { from { opacity: 0; transform: translateY(36px); } }
 
 /* Pages intérieures */
-.page h1, .accueil h2 { font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 5.4rem); line-height: 1; letter-spacing: -.045em; }
+.page h1, .page h2, .accueil h2 { font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 5.4rem); line-height: 1; letter-spacing: -.045em; }
 
-/* Compétences : deux constellations */
-.skills { min-height: 100vh; padding: clamp(110px, 15vh, 160px) var(--edge) 80px; display: flex; flex-direction: column; gap: clamp(48px, 8vh, 88px); }
-.maps { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
-.maps article { display: flex; flex-direction: column; gap: 28px; }
-.maps article + article { border-left: 1px solid var(--line); padding-left: var(--edge); }
-.maps article:first-child { padding-right: var(--edge); }
-.maps h2 { font-weight: 500; font-size: 1.35rem; letter-spacing: -.02em; color: var(--soft); }
-.map { position: relative; flex: 1; min-height: 380px; }
-.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.map path { fill: none; stroke: #b9c9e6; stroke-opacity: .42; stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke-opacity .4s; }
-.map:hover path { stroke-opacity: .9; }
-.map li {
-  position: absolute; transform: translateY(-50%);
-  padding: 12px 12px 12px 26px; margin-left: -5px;
-  font-size: clamp(1.15rem, 1.75vw, 1.65rem); line-height: 1.15; letter-spacing: -.025em;
-}
-.map li::before {
-  content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin-top: -5px;
-  border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px var(--bg), 0 0 22px 7px rgba(190, 212, 255, .5);
-  transition: transform .4s var(--ease);
-}
-.map li.big::before { transform: scale(1.6); }
-.map li:hover::before { transform: scale(2.1); }
-.a1 { left: 10%; top: 68%; } .a2 { left: 36%; top: 24%; } .a3 { left: 62%; top: 58%; } .a4 { left: 80%; top: 14%; }
-.b1 { left: 10%; top: 20%; } .b2 { left: 44%; top: 48%; } .b3 { left: 18%; top: 80%; }
+/* Compétences : deux orbites autour de l'étoile */
+.systeme { position: relative; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding: clamp(100px, 14vh, 140px) var(--edge) 40px; overflow: hidden; }
+.page .systeme h1 { font-size: clamp(2.9rem, 7vw, 7.4rem); }
+.anneaux { position: absolute; inset: 0; width: 100%; height: 100%; }
+.anneaux ellipse { fill: none; stroke: rgba(255, 255, 255, .34); }
+.page .groupe h2 { font-size: 1.2rem; letter-spacing: -.02em; margin-top: 32px; }
+.js .groupe h2 { position: absolute; bottom: 40px; left: var(--edge); margin: 0; line-height: 1.3; }
+.js .groupe ~ .groupe h2 { left: auto; right: var(--edge); }
+.groupe h2::before { content: ""; display: inline-block; vertical-align: 1px; width: 11px; height: 11px; margin-right: 12px; border-radius: 50%; background: #fff; }
+.groupe ~ .groupe h2::before { background: none; box-shadow: inset 0 0 0 2px #fff; }
+.js .groupe li { position: absolute; left: 0; top: 0; width: 9.5em; margin-left: -4.75em; padding-top: 22px; text-align: center; font-size: clamp(1.05rem, 1.6vw, 1.55rem); line-height: 1.12; letter-spacing: -.025em; will-change: transform; }
+.js .groupe li::before { content: ""; position: absolute; left: 50%; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px var(--bg); }
+.js .groupe ~ .groupe li::before { background: var(--bg); box-shadow: inset 0 0 0 3px #fff, 0 0 0 7px var(--bg); }
+.pause { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--soft); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; white-space: nowrap; }
+.pause:hover { color: #fff; }
 
-/* Objectifs */
-.goals { min-height: 100vh; padding: clamp(110px, 15vh, 160px) var(--edge); }
-.goals ul { margin-top: clamp(48px, 8vh, 88px); }
-.goals li {
-  padding: clamp(28px, 5vh, 52px) 0; border-top: 1px solid var(--line);
-  max-width: 52vw; font-size: clamp(1.75rem, 3.6vw, 4rem); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance;
-  transition: color .5s;
-}
-.goals li:last-child { border-bottom: 1px solid var(--line); }
-.js .goals li { color: #7d8593; }
-.js .goals li.lit { color: var(--ink); }
+/* Langages : les noms défilent devant l'étoile */
+.langages { padding: 18vh var(--edge) 12vh; }
+.langages > h2 { max-width: 11em; text-wrap: balance; }
+.langages article { min-height: 78vh; display: grid; grid-template-columns: 1.15fr 1fr; gap: 28px var(--edge); align-items: center; }
+.langages h3 { font-weight: 500; font-size: clamp(3rem, 8vw, 8.6rem); line-height: .92; letter-spacing: -.06em; }
+.langages article p { margin-top: 20px; font-size: clamp(1.1rem, 1.5vw, 1.4rem); color: #dfe4ec; }
+.langages pre { min-width: 0; overflow-x: auto; font: clamp(14px, 1.25vw, 19px)/1.7 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; color: #dfe4ec; }
+
+/* Hacking éthique */
+.hack { min-height: 100vh; padding: 16vh var(--edge); display: grid; grid-template-columns: 1fr 1.25fr; gap: 48px var(--edge); align-items: center; }
+.hack h2 { max-width: 5em; }
+.hack li + li { margin-top: clamp(36px, 7vh, 72px); }
+.hack h3 { font-weight: 500; font-size: clamp(1.7rem, 3.2vw, 3.3rem); line-height: 1.05; letter-spacing: -.04em; margin-bottom: 14px; }
+.hack li p { max-width: 31em; font-size: clamp(1.05rem, 1.35vw, 1.25rem); color: #cdd3dd; }
+
+/* Trouve la faille : l'étoile suit la souris comme une lampe */
+.faille { min-height: 100vh; padding: 14vh var(--edge); display: flex; flex-direction: column; justify-content: center; }
+.page .faille h2 { font-size: clamp(3rem, 9vw, 9.4rem); line-height: .95; letter-spacing: -.06em; }
+.faille > p { margin: 24px 0 clamp(28px, 5vh, 52px); font-size: clamp(1.15rem, 1.6vw, 1.5rem); }
+.faille ol { list-style: none; counter-reset: l; }
+.faille li { counter-increment: l; border-top: 1px solid rgba(255, 255, 255, .3); }
+.faille li:last-child { border-bottom: 1px solid rgba(255, 255, 255, .3); }
+.faille button { display: flex; align-items: center; gap: 26px; width: 100%; min-height: 60px; padding: 14px 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; font: clamp(14px, 1.5vw, 22px)/1.4 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; transition: padding .4s var(--ease); }
+.faille button::before { content: counter(l); color: var(--soft); }
+.faille button:hover { padding-left: 18px; }
+.faille button code { min-width: 0; overflow-wrap: anywhere; font: inherit; }
+.faille button.non { opacity: .55; text-decoration: line-through; }
+.faille button.oui { background: #fff; color: #050608; padding-left: 18px; }
+.faille button.oui::before { color: inherit; }
+.verdict { min-height: 8.5em; margin-top: 28px; max-width: 46em; font-size: clamp(1.1rem, 1.4vw, 1.3rem); }
+.verdict code { display: block; margin-top: 12px; font: .9em/1.5 ui-monospace, "Cascadia Code", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+/* Objectifs : l'étoile grossit à chaque écran */
+.but { position: relative; min-height: 118vh; padding: 130px var(--edge); display: flex; flex-direction: column; justify-content: center; }
+.but h1 { position: absolute; top: clamp(100px, 14vh, 140px); }
+.page .but h1 { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.025em; }
+.page .but h2 { max-width: 10.5em; font-size: clamp(2.7rem, 7.6vw, 8rem); line-height: .96; letter-spacing: -.055em; text-wrap: balance; }
+.but p { max-width: 25em; margin-top: clamp(24px, 4vh, 40px); font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.35; }
+#but2 { align-items: flex-end; text-align: right; }
+#but3 { align-items: center; text-align: center; min-height: 135vh; }
 
 /* Fin de page : l'étoile se lève en bas de l'écran */
 .fin {
@@ -126,7 +145,11 @@ a { color: inherit; text-decoration: none; }
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .fin p { color: var(--soft); }
-.fin.vide { min-height: 46vh; padding: 0; }
+.gl main > .fin.pose { mix-blend-mode: normal; }
+.gl main > .fin { mix-blend-mode: difference; }
+.pied { min-height: 105vh; }
+.pied .signature { color: var(--ink); font-weight: 500; font-size: clamp(3rem, 9.5vw, 10rem); line-height: 1; letter-spacing: -.06em; white-space: nowrap; }
+.pied ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 32px; margin-top: 28px; }
 .geant { font-weight: 500; font-size: clamp(3.4rem, 9vw, 9rem); line-height: 1.1; letter-spacing: -.045em; background: linear-gradient(currentColor, currentColor) 0 96% / 0 3px no-repeat; transition: background-size .6s var(--ease); }
 .geant:hover { background-size: 100% 3px; }
 
@@ -163,6 +186,7 @@ a { color: inherit; text-decoration: none; }
 .univers h3 { font-weight: 500; font-size: 15.5vw; line-height: .95; letter-spacing: -.065em; margin-left: -.05em; }
 .univers li p { max-width: 24em; margin-top: 14px; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.3; letter-spacing: -.015em; }
 .univers li:nth-child(2) p { margin-left: auto; }
+.page .univers h2 { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.025em; }
 html:not(.gl) .univers { background: #f3f5f8; color: #050608; }
 
 /* Méthode : quatre phases, la dernière est l'étoile elle-même */
@@ -186,11 +210,21 @@ html:not(.gl) .univers { background: #f3f5f8; color: #050608; }
 .sommaire span { font-size: clamp(2.4rem, 6vw, 6rem); line-height: 1; letter-spacing: -.045em; font-weight: 500; }
 .sommaire small { font-size: clamp(1rem, 1.35vw, 1.25rem); color: var(--soft); }
 
-/* Contact */
+/* Contact : le titre dans l'éclipse */
+.appel { min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding: 100px var(--edge) 60px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.page .appel h1 { font-size: clamp(3.6rem, min(10vw, 17vh), 10rem); letter-spacing: -.06em; }
+.appel p { width: min(100%, 24em); margin: 20px 0 30px; font-size: clamp(1.1rem, 1.5vw, 1.4rem); text-wrap: balance; }
+.questions { min-height: 100vh; padding: 16vh var(--edge) 14vh; display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px var(--edge); }
+.questions h2 { max-width: 6em; }
+.questions dl > div { padding: clamp(26px, 4.5vh, 44px) 0; border-top: 1px solid var(--line); }
+.questions dl > div:last-child { border-bottom: 1px solid var(--line); }
+.questions dt { font-size: clamp(1.5rem, 2.7vw, 2.7rem); line-height: 1.1; letter-spacing: -.035em; text-wrap: balance; }
+.questions dd { margin-top: 14px; max-width: 32em; font-size: clamp(1.05rem, 1.35vw, 1.25rem); color: #cdd3dd; }
+
+/* Formulaire */
 .ecrire { min-height: 100vh; padding: clamp(110px, 15vh, 160px) var(--edge) 60px; display: grid; grid-template-columns: 1fr minmax(0, 620px); gap: 48px var(--edge); align-items: start; }
-.ecrire h1 { margin-bottom: 26px; }
+.ecrire h2 { margin-bottom: 26px; }
 .ecrire div p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); color: #cdd3dd; }
-.ecrire:not(:has(form)) { grid-template-columns: 1fr; }
 .lien { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: var(--soft); text-underline-offset: 6px; }
 .lien:hover { text-decoration-color: #fff; color: #fff; }
 form label { display: block; margin: 0 0 8px; font-weight: 500; }
@@ -232,13 +266,18 @@ form .btn:disabled { opacity: .6; cursor: default; }
   .propos p:last-child { width: 17em; max-width: 100%; }
   .hero-foot { flex-direction: column; align-items: stretch; }
   .btn { justify-content: center; }
-  .skills { min-height: 0; padding-bottom: 40px; }
-  .maps { grid-template-columns: 1fr; gap: 56px; }
-  .maps article:first-child { padding-right: 0; }
-  .maps article + article { border-left: 0; border-top: 1px solid var(--line); padding: 40px 0 0; }
-  .map { flex: none; min-height: 0; height: 300px; }
   .ecrire { grid-template-columns: 1fr; }
-  .goals li { max-width: none; }
+  .langages article { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 72vh; }
+  .hack, .questions { grid-template-columns: minmax(0, 1fr); }
+  .langages pre { font-size: 12.5px; }
+  .hack { align-content: center; }
+  .hack h2, .questions h2 { padding-right: 34vw; }
+  .js .groupe li { width: 7em; margin-left: -3.5em; }
+  .js .groupe h2 { bottom: 78px; font-size: 1rem; }
+  .pause { bottom: 18px; }
+  .systeme { min-height: max(100svh, 760px); }
+  .faille button { gap: 14px; }
+  .pied ul { gap: 0 22px; }
   .bref { height: auto; margin: 0; padding: 90px var(--edge); }
   .bref::before { display: none; }
   .bref h2 { position: static; transform: none; margin-bottom: 150px; }
