@@ -6,15 +6,12 @@ const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const top_ = document.querySelector(".top");
 const hero = document.querySelector(".hero");
 const title = document.querySelector("h1");
-const univers = document.querySelector(".univers, #but3");
 const souris = { on: false, x: 0, y: 0, tx: 0, ty: 0 };
 const fin = document.getElementById("fin");
 const finTop = () => (fin ? fin.getBoundingClientRect().top : Infinity);
 
 function onScroll() {
   const h = innerHeight;
-  const cl = univers && univers.getBoundingClientRect();
-  top_.classList.toggle("clair", !!cl && cl.top < h * 0.1 && cl.bottom > h * 0.6);
   top_.classList.toggle("solid", scrollY > (hero ? h * 0.75 : 24) && finTop() > 80);
 }
 
@@ -51,8 +48,7 @@ void main(){
     float lune=1.-smoothstep(1.-aa,1.+aa,length(q-vec2(.8,-.6)*(1.-ecl)*2.05));
     if(ecl<.001) lune=0.;
     vec3 body=vec3(0.);
-    if(d<1.&&flt>.999) body=vec3(1.);
-    else if(d<1.){
+    if(d<1.){
       float z=sqrt(1.-d*d); vec3 n=vec3(q,z);
       float a=t*.035; n.xz=mat2(cos(a),-sin(a),sin(a),cos(a))*n.xz;
       vec3 w=n*2.4+23.; float f1=fbm(w+vec3(0.,t*.02,0.));
@@ -63,7 +59,7 @@ void main(){
       float l=(.24+.56*limb)*(.58+.42*g)+vein*.24*limb;
       body=mix(vec3(.55,.66,.86),vec3(1.,.995,.985),smoothstep(.28,.80,l))*(.66+.42*l);
       body+=vec3(.55,.70,1.)*pow(1.-z,4.)*mix(.55,.22,near);
-      body=mix(min(body,vec3(1.)),vec3(1.),flt);
+      body=mix(min(body,vec3(1.)),.80+.20*min(body*body,vec3(1.)),flt);
       body=mix(body,vec3(.0196,.0235,.0314)+vec3(.5,.6,.8)*pow(1.-z,9.)*.5*ecl,lune);
     }
     float k=1.-smoothstep(1.-aa,1.,d);
@@ -108,23 +104,35 @@ function startStar() {
   /* Une étape par section : [x, y, rayon, éclat, éclipse, blancheur] */
   const box = (e) => e.getBoundingClientRect();
   const coin = (b, ecl, y) => [w * 0.83, b.top + h * y + w * 0.12, w * 0.12, 1, ecl, 0];
+  /* L'étoile glisse d'un grand mot au suivant : à droite, à gauche, à droite */
+  function mots(b, s, e) {
+    const lis = [...e.querySelectorAll("li")].map(box);
+    const pos = lis.map((l) => l.top + l.height / 2);
+    const x = [0.72, 0.28, 0.72];
+    let k = 0;
+    while (k < 1 && pos[k + 1] < h / 2) k++;
+    const t = Math.min(1, Math.max(0, (h / 2 - pos[k]) / (pos[k + 1] - pos[k])));
+    const m = t * t * (3 - 2 * t);
+    const y = Math.min(Math.max(h / 2, pos[0]), pos[2]);
+    return [w * (x[k] + (x[k + 1] - x[k]) * m), y, s ? w * 0.36 : Math.min(h * 0.36, w * 0.24), 1, 0, 1];
+  }
   const ETAPES = {
     accueil: (b, s) => { const t = box(title); return [w / 2, t.top + t.height / 2, s ? w * 0.47 : Math.min(w * 0.3, h * 0.39), 1, 0, 0.75]; },
     propos: (b, s) => [w / 2, b.top + b.height / 2, s ? w * 0.6 : Math.min(w * 0.36, Math.max(h * 0.44, 300)), 1, 1, 0],
     bref: (b, s) => (s ? [w * 0.88, b.top + 150, w * 0.27, 1, 0, 0.2] : [0, b.top + b.height / 2, Math.min(Math.max(h, 680), w * 0.78) * 0.42, 1, 0, 0.5]),
-    univers: () => [w / 2, h / 2, Math.hypot(w, h) * 0.62, 1, 0, 1],
+    univers: mots,
     methode: () => { const d = box(document.querySelector(".methode li:last-child .phase")); return [d.left + d.width / 2, d.top + d.height / 2, d.width / 2, 1, 0, 0]; },
     sommaire: (b, s) => { const v = ETAPES.methode(b, s); v[3] = 0; return v; },
-    competences: (b, s) => [...centre(b, s), s ? w * 0.13 : Math.min(h * 0.145, w * 0.12), 1, 0, 0.35],
+    competences: (b, s) => (s ? [w * (w < 360 ? 0.94 : 0.9), b.top + 132, w * (w < 360 ? 0.045 : 0.08), 1, 0, 0] : [w * 0.8, b.top, w * 0.17, 1, 0, 0.75]),
     langages: (b, s) => [w * (s ? 0.62 : 0.27), h * 0.5, s ? w * 0.4 : Math.min(h * 0.37, w * 0.25), 1, 0, 1],
     hack: (b, s) => (s ? coin(b, 1, 0.16) : [w * 0.05, b.top + b.height * 0.5, Math.min(w * 0.36, h * 0.6), 1, 1, 0]),
     faille: (b, s) => (souris.on ? [souris.x, souris.y, h * 0.13, 1, 0, 1] : [w * 0.86, b.top + h * 0.2, Math.min(w, h) * 0.12, 1, 0, 1]),
     but1: (b, s) => [w * (s ? 0.78 : 0.82), b.top + b.height * (s ? 0.22 : 0.3), Math.min(w, h) * 0.085, 1, 0, 0.3],
     but2: (b, s) => [w * (s ? 0.3 : 0.27), b.top + b.height * 0.5, s ? w * 0.44 : h * 0.4, 1, 0, 1],
-    but3: () => [w / 2, h / 2, Math.hypot(w, h) * 0.62, 1, 0, 1],
+    but3: (b, s) => [w / 2, b.top + b.height / 2, s ? w * 0.6 : Math.min(w * 0.36, Math.max(h * 0.46, 320)), 1, 1, 0],
     contact: (b, s) => [w / 2, b.top + b.height / 2 + 10, s ? w * 0.6 : Math.min(w * 0.36, Math.max(h * 0.41, 290)), 1, 1, 0],
     ecrire: (b, s) => (s ? coin(b, 1, 0.1) : [w * 0.25, b.top + h * 0.66, Math.min(w * 0.15, h * 0.21), 1, 1, 0]),
-    sujets: () => [w / 2, h / 2, Math.hypot(w, h) * 0.62, 1, 0, 1],
+    sujets: mots,
     questions: (b, s) => (s ? coin(b, 0.55, 0.16) : [w * 0.2, b.top + h * 0.66, Math.min(w * 0.13, h * 0.2), 1, 0.55, 0]),
     perdu: (b, s) => (s ? [w * 0.72, h * 0.24, w * 0.18, 1, 1, 0] : [w * 0.78, h * 0.5, Math.min(w * 0.19, h * 0.36), 1, 1, 0]),
   };
@@ -134,7 +142,7 @@ function startStar() {
     for (const e of etapes) {
       const b = box(e);
       if (s && b.top > h) break;
-      const v = ETAPES[e.id](b, small);
+      const v = ETAPES[e.id](b, small, e);
       if (!s) { s = v; continue; }
       const k = Math.min(1, Math.max(0, (h * 0.95 - b.top) / (h * 0.85)));
       const m = k * k * (3 - 2 * k);
@@ -203,43 +211,6 @@ onScroll();
 startStar();
 
 
-/* Compétences : sept astres sur deux orbites */
-const systeme = document.querySelector(".systeme");
-function centre(b, s) { return [b.left + b.width * (s ? 0.5 : 0.54), b.top + b.height * (s ? 0.5 : 0.52)]; }
-if (systeme) {
-  const groupes = [...systeme.querySelectorAll(".groupe")].map((g) => [...g.querySelectorAll("li")]);
-  const anneaux = systeme.querySelectorAll("ellipse");
-  const pause = systeme.querySelector(".pause");
-  let angle = 0.5, arret = calm.matches, prec = 0;
-  function placer() {
-    const W = systeme.clientWidth, H = systeme.clientHeight, s = W <= 760;
-    const [cx, cy] = centre({ left: 0, top: 0, width: W, height: H }, s);
-    const inc = s ? 0 : -0.16;
-    groupes.forEach((lis, k) => {
-      const rx = W * (s ? [0.25, 0.35] : [0.2, 0.36])[k], ry = H * (s ? [0.165, 0.29] : [0.225, 0.33])[k];
-      const el = anneaux[k];
-      el.setAttribute("cx", cx); el.setAttribute("cy", cy); el.setAttribute("rx", rx); el.setAttribute("ry", ry);
-      el.setAttribute("transform", `rotate(${(inc * 180) / Math.PI} ${cx} ${cy})`);
-      lis.forEach((li, i) => {
-        /* Petit écran : les astres se balancent au lieu de tourner, pour que les noms ne se touchent pas */
-        const a = s
-          ? ([[-135, -45, 35, 145], [-90, 50, 130]][k][i] * Math.PI) / 180 + Math.sin(angle * 5 + k * 2) * 0.13
-          : (k ? -angle : angle) + (i * 2 * Math.PI) / lis.length;
-        const x = Math.cos(a) * rx, y = Math.sin(a) * ry;
-        li.style.transform = `translate(${cx + x * Math.cos(inc) - y * Math.sin(inc)}px, ${cy + x * Math.sin(inc) + y * Math.cos(inc)}px)`;
-      });
-    });
-  }
-  function tourner(ms) {
-    if (!arret && scrollY < innerHeight) { angle += Math.min(50, ms - prec) * 0.00011; placer(); }
-    prec = ms; requestAnimationFrame(tourner);
-  }
-  pause.hidden = calm.matches;
-  pause.addEventListener("click", () => { arret = !arret; pause.textContent = arret ? "Relancer les orbites" : "Arrêter les orbites"; });
-  addEventListener("resize", placer);
-  placer(); requestAnimationFrame(tourner);
-}
-
 /* Trouve la faille */
 const verdict = document.querySelector(".verdict");
 if (verdict) {
@@ -259,24 +230,16 @@ const form = document.getElementById("formulaire");
 if (form) {
   const etat = document.getElementById("etat");
   const bouton = form.querySelector("button");
-  const merci = "Ton message est envoyé. Je te réponds par mail.";
-  if (location.hash === "#merci") etat.textContent = merci;
+  const merci = "Merci, ton message est parti. Je te réponds par mail.";
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
-    if (form.elements.botcheck.checked) return;
+    if (document.getElementById("botcheck").checked) return;
     bouton.disabled = true;
     etat.className = "etat";
     etat.textContent = "Envoi en cours...";
     try {
-      const data = Object.fromEntries(new FormData(form));
-      delete data.redirect;
-      const rep = await fetch(form.action, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      });
-      const json = await rep.json();
-      if (!rep.ok || String(json.success) !== "true") throw new Error(json.message || rep.status);
+      /* Google ne laisse pas lire sa réponse : seule une panne de réseau est détectée ici */
+      await fetch(form.action, { method: "POST", mode: "no-cors", body: new URLSearchParams(new FormData(form)) });
       form.reset();
       etat.textContent = merci;
     } catch (e) {

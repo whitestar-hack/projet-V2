@@ -45,7 +45,6 @@ a { color: inherit; text-decoration: none; }
 }
 .top:not(.solid) { mix-blend-mode: difference; }
 .top.solid { background: rgba(5, 6, 8, .86); }
-.top.solid.clair { background: rgba(255, 255, 255, .92); color: #050608; }
 .brand, .top nav a { display: inline-flex; align-items: center; min-height: 44px; }
 .brand { gap: 11px; font-weight: 600; letter-spacing: -.01em; }
 .brand svg { width: 18px; fill: currentColor; transition: transform .7s var(--ease); }
@@ -81,21 +80,31 @@ a { color: inherit; text-decoration: none; }
 /* Pages intérieures */
 .page h1, .page h2, .accueil h2 { font-weight: 500; font-size: clamp(2.6rem, 5.4vw, 5.4rem); line-height: 1; letter-spacing: -.045em; }
 
-/* Compétences : deux orbites autour de l'étoile */
-.systeme { position: relative; min-height: max(100vh, 640px); min-height: max(100svh, 640px); padding: clamp(100px, 14vh, 140px) var(--edge) 40px; overflow: hidden; }
-.page .systeme h1 { font-size: clamp(2.9rem, 7vw, 7.4rem); }
-.anneaux { position: absolute; inset: 0; width: 100%; height: 100%; }
-.anneaux ellipse { fill: none; stroke: rgba(255, 255, 255, .34); }
-.page .groupe h2 { font-size: 1.2rem; letter-spacing: -.02em; margin-top: 32px; }
-.js .groupe h2 { position: absolute; bottom: 40px; left: var(--edge); margin: 0; line-height: 1.3; }
-.js .groupe ~ .groupe h2 { left: auto; right: var(--edge); }
-.groupe h2::before { content: ""; display: inline-block; vertical-align: 1px; width: 11px; height: 11px; margin-right: 12px; border-radius: 50%; background: #fff; }
-.groupe ~ .groupe h2::before { background: none; box-shadow: inset 0 0 0 2px #fff; }
-.js .groupe li { position: absolute; left: 0; top: 0; width: 9.5em; margin-left: -4.75em; padding-top: 22px; text-align: center; font-size: clamp(1.05rem, 1.6vw, 1.55rem); line-height: 1.12; letter-spacing: -.025em; will-change: transform; }
-.js .groupe li::before { content: ""; position: absolute; left: 50%; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 7px var(--bg); }
-.js .groupe ~ .groupe li::before { background: var(--bg); box-shadow: inset 0 0 0 3px #fff, 0 0 0 7px var(--bg); }
-.pause { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--soft); font: inherit; font-size: 16px; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; white-space: nowrap; }
-.pause:hover { color: #fff; }
+/* Compétences : deux constellations */
+.skills { min-height: 100vh; padding: clamp(110px, 15vh, 160px) var(--edge) 80px; display: flex; flex-direction: column; gap: clamp(48px, 8vh, 88px); }
+.maps { flex: 1; display: grid; grid-template-columns: 1fr 1fr; }
+.maps article { display: flex; flex-direction: column; gap: 28px; }
+.maps article + article { border-left: 1px solid var(--line); padding-left: var(--edge); }
+.maps article:first-child { padding-right: var(--edge); }
+.page .maps h2 { font-weight: 500; font-size: 1.35rem; line-height: 1.5; letter-spacing: -.02em; color: var(--soft); }
+.map { position: relative; flex: 1; min-height: 380px; }
+.map svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map path { fill: none; stroke: #b9c9e6; stroke-opacity: .42; stroke-width: 1; vector-effect: non-scaling-stroke; transition: stroke-opacity .4s; }
+.map:hover path { stroke-opacity: .9; }
+.map li {
+  position: absolute; transform: translateY(-50%);
+  padding: 12px 12px 12px 26px; margin-left: -5px;
+  font-size: clamp(1.15rem, 1.75vw, 1.65rem); line-height: 1.15; letter-spacing: -.025em;
+}
+.map li::before {
+  content: ""; position: absolute; left: 0; top: 50%; width: 10px; height: 10px; margin-top: -5px;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px var(--bg), 0 0 22px 7px rgba(190, 212, 255, .5);
+  transition: transform .4s var(--ease);
+}
+.map li.big::before { transform: scale(1.6); }
+.map li:hover::before { transform: scale(2.1); }
+.a1 { left: 10%; top: 68%; } .a2 { left: 36%; top: 24%; } .a3 { left: 62%; top: 58%; } .a4 { left: 80%; top: 14%; }
+.b1 { left: 10%; top: 20%; } .b2 { left: 44%; top: 48%; } .b3 { left: 18%; top: 80%; }
 
 /* Langages : les noms défilent devant l'étoile */
 .langages { padding: 18vh var(--edge) 12vh; }
@@ -136,7 +145,9 @@ a { color: inherit; text-decoration: none; }
 .page .but h2 { max-width: 10.5em; font-size: clamp(2.7rem, 7.6vw, 8rem); line-height: .96; letter-spacing: -.055em; text-wrap: balance; }
 .but p { max-width: 25em; margin-top: clamp(24px, 4vh, 40px); font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.35; }
 #but2 { align-items: flex-end; text-align: right; }
-#but3 { align-items: center; text-align: center; min-height: 135vh; }
+#but3 { align-items: center; text-align: center; min-height: max(118vh, 760px); }
+.page #but3 h2 { width: min(100%, 78vh, 50vw); font-size: clamp(2rem, min(4.4vw, 7.4vh), 5rem); line-height: 1.02; }
+#but3 p { width: min(100%, 52vh, 34vw); margin-top: 22px; font-size: clamp(1.05rem, 1.35vw, 1.3rem); text-wrap: balance; }
 
 /* Fin de page : l'étoile se lève en bas de l'écran */
 .fin {
@@ -177,17 +188,16 @@ a { color: inherit; text-decoration: none; }
 .bref dt { color: var(--soft); font-size: 16px; }
 .bref dd { font-size: clamp(1.4rem, 2.7vw, 2.7rem); line-height: 1.12; letter-spacing: -.035em; }
 
-/* Ce que j'aime faire : l'étoile remplit l'écran */
-.univers { padding: 34vh var(--edge) 30vh; }
+/* Grands mots : l'étoile va de l'un à l'autre */
+.univers { padding: 16vh var(--edge) 12vh; }
 .univers h2 { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.025em; }
 .univers ul { margin-top: 5vh; }
-.univers li { padding: 5vh 0; }
+.univers li { min-height: 62vh; display: flex; flex-direction: column; justify-content: center; }
 .univers li:nth-child(2) { text-align: right; }
-.univers h3 { font-weight: 500; font-size: 15.5vw; line-height: .95; letter-spacing: -.065em; margin-left: -.05em; }
+.univers h3 { font-weight: 500; font-size: clamp(4rem, 14vw, 15rem); line-height: .95; letter-spacing: -.065em; margin-left: -.05em; }
 .univers li p { max-width: 24em; margin-top: 14px; font-size: clamp(1.15rem, 1.7vw, 1.6rem); line-height: 1.3; letter-spacing: -.015em; }
 .univers li:nth-child(2) p { margin-left: auto; }
 .page .univers h2 { font-size: clamp(1.4rem, 2vw, 2rem); letter-spacing: -.025em; }
-html:not(.gl) .univers { background: #f3f5f8; color: #050608; }
 
 /* Méthode : quatre phases, la dernière est l'étoile elle-même */
 .methode { min-height: 100vh; padding: 16vh var(--edge) 14vh; }
@@ -267,15 +277,18 @@ form .btn:disabled { opacity: .6; cursor: default; }
   .hero-foot { flex-direction: column; align-items: stretch; }
   .btn { justify-content: center; }
   .ecrire { grid-template-columns: 1fr; }
+  .skills { min-height: 0; padding-bottom: 40px; }
+  .maps { grid-template-columns: 1fr; gap: 56px; }
+  .maps article:first-child { padding-right: 0; }
+  .maps article + article { border-left: 0; border-top: 1px solid var(--line); padding: 40px 0 0; }
+  .map { flex: none; min-height: 0; height: 300px; }
   .langages article { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 72vh; }
+  .page #but3 h2 { width: 100%; font-size: 2.15rem; }
+  #but3 p { width: 15em; max-width: 100%; }
   .hack, .questions { grid-template-columns: minmax(0, 1fr); }
   .langages pre { font-size: 12.5px; }
   .hack { align-content: center; }
   .hack h2, .questions h2 { padding-right: 34vw; }
-  .js .groupe li { width: 7em; margin-left: -3.5em; }
-  .js .groupe h2 { bottom: 78px; font-size: 1rem; }
-  .pause { bottom: 18px; }
-  .systeme { min-height: max(100svh, 760px); }
   .faille button { gap: 14px; }
   .pied ul { gap: 0 22px; }
   .bref { height: auto; margin: 0; padding: 90px var(--edge); }

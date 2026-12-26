@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action https://docs.google.com; connect-src 'self' https://docs.google.com">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Contact | The White Star</title>
 <meta name="description" content="Écrire à The White Star.">
@@ -39,10 +39,21 @@
 <main id="contenu">
 <section class="appel" id="contact">
   <h1>Contact</h1>
-  <p>Le formulaire arrive bientôt. En attendant, retrouve-moi sur GitHub.</p>
-  <a class="btn" href="https://github.com/whitestar-hack">Voir mon GitHub</a>
+  <p>Une question, une idée, un projet ? Écris-moi.</p>
+  <a class="btn" href="#ecrire">Écrire un message</a>
 </section>
-
+<section class="ecrire" id="ecrire"><div><h2>Écris-moi</h2><p>Je te réponds par mail.</p></div><form id="formulaire" action="https://docs.google.com/forms/d/e/1FAIpQLSeQ-odi6th0HKLReY7rzAz6eAJu6nQndyiao3R9hASwuGmQHg/formResponse" method="post">
+    <p class="piege" aria-hidden="true"><label>Ne pas cocher <input type="checkbox" id="botcheck" tabindex="-1"></label></p>
+    <label for="nom">Nom</label>
+    <input id="nom" name="entry.771436541" type="text" autocomplete="name" maxlength="80" required>
+    <label for="email">Adresse mail</label>
+    <input id="email" name="entry.1933066996" type="email" autocomplete="email" maxlength="120" required>
+    <label for="message">Message</label>
+    <textarea id="message" name="entry.2022604101" rows="6" maxlength="3000" required></textarea>
+    <button class="btn" type="submit">Envoyer le message</button>
+    <p class="etat" id="etat" role="status"></p>
+    <p class="note">Ton message passe par Google Forms, puis arrive dans ma boîte mail. Il me sert seulement à te répondre.</p>
+  </form></section>
 <section class="univers" id="sujets">
   <h2>On peut parler de</h2>
   <ul>
@@ -56,7 +67,7 @@
   <dl>
     <div><dt>Tu peux pirater un compte pour moi ?</dt><dd>Non. Je ne touche qu'à des systèmes dont le propriétaire a donné son accord.</dd></div>
     <div><dt>J'ai trouvé une faille sur ce site, je fais quoi ?</dt><dd>Préviens-moi avant d'en parler publiquement, pour que je puisse la corriger.</dd></div>
-    <div><dt>On s'écrit en quelle langue ?</dt><dd>En français.</dd></div>
+    <div><dt>On s'écrit en quelle langue ?</dt><dd>En français ou en anglais.</dd></div>
   </dl>
 </section>
 <footer class="fin pied" id="fin">
