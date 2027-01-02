@@ -178,11 +178,12 @@ a { color: inherit; text-decoration: none; }
 .bref h2 { position: absolute; left: var(--edge); top: 50%; transform: translateY(-50%); font-size: clamp(2.6rem, calc(var(--H) * .082), 5rem); }
 .bref::before { content: ""; position: absolute; left: calc(var(--H) * -.62); top: 50%; width: calc(var(--H) * 1.24); height: calc(var(--H) * 1.24); margin-top: calc(var(--H) * -.62); border: 1px solid rgba(255, 255, 255, .34); border-radius: 50%; }
 .bref dl > div { position: absolute; top: 50%; left: calc(var(--H) * var(--x)); margin-top: calc(var(--H) * var(--y)); transform: translateY(-50%); padding-left: 38px; }
-.bref dl > div:nth-child(1) { --y: -.36; --x: .505; }
-.bref dl > div:nth-child(2) { --y: -.18; --x: .593; }
-.bref dl > div:nth-child(3) { --y: 0; --x: .62; }
-.bref dl > div:nth-child(4) { --y: .18; --x: .593; }
-.bref dl > div:nth-child(5) { --y: .36; --x: .505; }
+.bref dl > div:nth-child(1) { --y: -0.39; --x: 0.482; }
+.bref dl > div:nth-child(2) { --y: -0.234; --x: 0.574; }
+.bref dl > div:nth-child(3) { --y: -0.078; --x: 0.615; }
+.bref dl > div:nth-child(4) { --y: 0.078; --x: 0.615; }
+.bref dl > div:nth-child(5) { --y: 0.234; --x: 0.574; }
+.bref dl > div:nth-child(6) { --y: 0.39; --x: 0.482; }
 .bref dl > div::before { content: ""; position: absolute; left: -8px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 8px var(--bg); transition: transform .4s var(--ease); }
 .bref dl > div:hover::before { transform: scale(1.7); }
 .bref dt { color: var(--soft); font-size: 16px; }
